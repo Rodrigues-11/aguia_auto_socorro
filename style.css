@@ -53,6 +53,51 @@ body {
     margin-bottom: 20px;
 }
 
+/* Galeria de Serviços */
+.galeria {
+    padding: 40px;
+    text-align: center;
+}
+
+.galeria h2 {
+    color: var(--dourado);
+}
+
+.galeria-subtitulo {
+    color: #cccccc;
+    margin-bottom: 30px;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.post-item {
+    background-color: #1a1a1a;
+    border: 1px solid var(--dourado);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.post-item img,
+.post-item video {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background-color: #000;
+}
+
+.post-legenda {
+    padding: 12px 15px;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--branco);
+}
+
 /* WhatsApp */
 .whatsapp-btn {
     text-align: center;

@@ -4,18 +4,74 @@
     --branco: #ffffff;
 }
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: var(--preto);
     color: var(--branco);
+    overflow-x: hidden;
+}
+
+img,
+video {
+    max-width: 100%;
 }
 
 /* Cabeçalho */
+.hero {
+    position: relative;
+}
+
 .hero-img {
     width: 100%;
-    height: 300px;
+    height: clamp(160px, 40vw, 300px);
     object-fit: cover;
+}
+
+/* Botão flutuante do WhatsApp no cabeçalho */
+.whatsapp-flutuante {
+    position: absolute;
+    bottom: -25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background-color: #25d366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    animation: pulso-whatsapp 2s infinite;
+    z-index: 10;
+}
+
+.whatsapp-flutuante img {
+    width: 32px;
+    height: 32px;
+}
+
+@keyframes pulso-whatsapp {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
 }
 
 /* Intro */
@@ -26,7 +82,7 @@ body {
 
 .intro h1 {
     color: var(--dourado);
-    font-size: 2.5rem;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
 }
 
 /* Sobre */
@@ -51,6 +107,51 @@ body {
     border-left: 4px solid var(--dourado);
     padding-left: 15px;
     margin-bottom: 20px;
+}
+
+/* Galeria de Serviços */
+.galeria {
+    padding: 40px;
+    text-align: center;
+}
+
+.galeria h2 {
+    color: var(--dourado);
+}
+
+.galeria-subtitulo {
+    color: #cccccc;
+    margin-bottom: 30px;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 20px;
+}
+
+.post-item {
+    background-color: #1a1a1a;
+    border: 1px solid var(--dourado);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.post-item img,
+.post-item video {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background-color: #000;
+}
+
+.post-legenda {
+    padding: 12px 15px;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--branco);
 }
 
 /* WhatsApp */
@@ -92,4 +193,67 @@ footer {
 footer a {
     color: var(--dourado);
     text-decoration: none;
+}
+
+/* Responsivo — tablets */
+@media (max-width: 768px) {
+    .intro,
+    .sobre,
+    .servicos,
+    .galeria {
+        padding: 30px 20px;
+    }
+
+    .sobre img {
+        width: 100%;
+    }
+
+    .whatsapp-btn a {
+        font-size: 0.95rem;
+        padding: 12px 20px;
+    }
+}
+
+/* Responsivo — celulares */
+@media (max-width: 480px) {
+    .intro,
+    .sobre,
+    .servicos,
+    .galeria {
+        padding: 25px 15px;
+    }
+
+    .intro p,
+    .sobre p,
+    .servico-item p {
+        font-size: 0.9rem;
+    }
+
+    .whatsapp-flutuante {
+        width: 50px;
+        height: 50px;
+        bottom: -20px;
+        right: 15px;
+    }
+
+    .whatsapp-flutuante img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .whatsapp-btn a {
+        flex-direction: column;
+        text-align: center;
+        padding: 12px 18px;
+        gap: 6px;
+    }
+
+    .post-item img,
+    .post-item video {
+        height: 180px;
+    }
+
+    .rodape-img {
+        height: 90px;
+    }
 }
